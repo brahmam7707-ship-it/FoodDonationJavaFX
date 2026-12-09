@@ -1,0 +1,96 @@
+* {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+.root, .app-root {
+    -fx-background-color: #f4f7f4;
+    -fx-font-size: 14px;
+}
+.header {
+    -fx-background-color: linear-gradient(to right, #145b3a, #21845a);
+    -fx-padding: 22px 30px;
+}
+.brand {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+.subtitle {
+    -fx-text-fill: #e6f4eb;
+    -fx-font-size: 13px;
+}
+.tab-pane { -fx-background-color: #f4f7f4; }
+.tab-pane > .tab-header-area {
+    -fx-background-color: #ffffff;
+    -fx-padding: 5px 14px 0;
+}
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 11px 17px;
+}
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #68766e;
+    -fx-font-weight: bold;
+}
+.tab-pane .tab:selected {
+    -fx-border-color: transparent transparent #21845a transparent;
+    -fx-border-width: 0 0 3px 0;
+}
+.tab-pane .tab:selected .tab-label { -fx-text-fill: #176943; }
+.page-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #203b2d;
+}
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #203b2d;
+}
+.metrics { -fx-padding: 4px 0 8px; }
+.metric-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-border-color: #e1eae3;
+    -fx-border-radius: 10px;
+    -fx-padding: 18px;
+    -fx-text-fill: #176943;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, #193d2810, 8, 0.1, 0, 2);
+}
+.metric-text, .hint { -fx-text-fill: #718078; -fx-font-size: 13px; }
+.label { -fx-text-fill: #31453a; }
+.text-field, .combo-box, .date-picker {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d6e1d9;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 7px 9px;
+}
+.text-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #21845a;
+}
+.button {
+    -fx-background-color: #21845a;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 16px;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #176943; }
+.list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e8e2;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-pref-height: 190px;
+}
+.list-cell { -fx-padding: 10px 12px; -fx-text-fill: #31453a; }
+.list-cell:filled:selected {
+    -fx-background-color: #dcefe3;
+    -fx-text-fill: #145b3a;
+}
+.label.brand { -fx-text-fill: #ffffff; }
+.label.subtitle { -fx-text-fill: #e6f4eb; }
+.label.metric-card { -fx-text-fill: #176943; }
