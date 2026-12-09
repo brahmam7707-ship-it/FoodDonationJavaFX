@@ -1,5 +1,13 @@
 # Food Donation JavaFX
 
+## Project documentation
+
+- [Academic project report with UI screenshots](docs/Food_Donation_NGO_Report_With_UI_Screenshots.docx)
+- [HTML interface reference](docs/ai_studio_code.html)
+- [Project presentation](docs/Food_Donation_NGO_Project_Presentation.pptx)
+
+The screenshots in the report show the web prototype. The runnable application in this repository is the JavaFX desktop version described below.
+
 A desktop food donation manager built with JavaFX and local text-file storage. No database is used. Records are saved under `data/` as Base64-encoded tab-separated rows so punctuation in user input remains safe.
 
 ## Requirements

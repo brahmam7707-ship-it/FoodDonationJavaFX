@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Donation & NGO Distribution Coordination System</title>
+  <style>
+    :root {
+      --primary: #1b6ca8;
+      --primary-dark: #145382;
+      --accent: #2e9e5b;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #0f4c75);
+      color: #fff;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      margin-bottom: 0.3rem;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-card h3 {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-card .value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.25rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 1.1rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #374151;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(27, 108, 168, 0.15);
+    }
+
+    .btn {
+      padding: 0.65rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #fff;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .alert-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .filters input,
+    .filters select {
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f9fafb;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-Available { background: #dcfce7; color: #166534; }
+    .badge-Accepted { background: #dbeafe; color: #1e40af; }
+    .badge-Collected { background: #fef3c7; color: #92400e; }
+    .badge-Distributed { background: #e5e7eb; color: #374151; }
+
+    .actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      padding: 1rem 0;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Food Donation and NGO Distribution Coordination System</h1>
+    <p>Connecting Food Donors with NGOs to Reduce Food Wastage</p>
+  </header>
+
+  <div class="container">
+    <div id="alertBox" class="alert"></div>
+
+    <!-- Summary Cards -->
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Registered Donors</h3>
+        <div class="value" id="statDonors">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Registered NGOs</h3>
+        <div class="value" id="statNgos">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Total Donations</h3>
+        <div class="value" id="statDonations">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Available Donations</h3>
+        <div class="value" id="statAvailable">0</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('donations', this)">View & Manage Donations</button>
+      <button class="tab-btn" onclick="switchTab('addDonation', this)">Add Food Donation</button>
+      <button class="tab-btn" onclick="switchTab('donor', this)">Register Donor</button>
+      <button class="tab-btn" onclick="switchTab('ngo', this)">Register NGO</button>
+      <button class="tab-btn" onclick="switchTab('match', this)">Match Donation with NGO</button>
+    </div>
+
+    <!-- Panel 1: View & Manage Donations -->
+    <div id="panel-donations" class="panel active">
+      <h2>Food Donations & Distribution Records</h2>
+      <div class="filters">
+        <input type="text" id="searchCity" placeholder="Search by location/city..." oninput="renderDonations()" />
+        <input type="text" id="searchFood" placeholder="Filter by food type..." oninput="renderDonations()" />
+        <label style="font-size: 0.88rem; display: flex; align-items: center; gap: 0.35rem;">
+          <input type="checkbox" id="onlyAvailable" onchange="renderDonations()" />
+          Available donations only
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Donor</th>
+              <th>Food Name</th>
+              <th>Type</th>
+              <th>Qty (kg)</th>
+              <th>Expiry / Prep</th>
+              <th>Pickup Location</th>
+              <th>Assigned NGO</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="donationsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Panel 2: Add Food Donation -->
+    <div id="panel-addDonation" class="panel">
+      <h2>Add Food Donation</h2>
+      <form onsubmit="handleAddDonation(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="donationDonorId">Select Registered Donor</label>
+            <select id="donationDonorId" required></select>
+          </div>
+          <div class="form-group">
+            <label for="foodName">Food Name</label>
+            <input type="text" id="foodName" placeholder="e.g., Rice Bags" required />
+          </div>
+          <div class="form-group">
+            <label for="foodType">Food Type</label>
+            <input type="text" id="foodType" placeholder="e.g., Rice / Vegetarian / Cooked Veg" required />
+          </div>
+          <div class="form-group">
+            <label for="foodQty">Quantity (kg)</label>
+            <input type="number" id="foodQty" step="0.1" min="0.1" placeholder="e.g., 20" required />
+          </div>
+          <div class="form-group">
+            <label for="expiryTime">Expiry / Preparation Time</label>
+            <input type="text" id="expiryTime" placeholder="e.g., Tomorrow 10 AM" required />
+          </div>
+          <div class="form-group">
+            <label for="pickupLocation">Pickup Location</label>
+            <input type="text" id="pickupLocation" placeholder="e.g., Guntur" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Food Donation</button>
+      </form>
+    </div>
+
+    <!-- Panel 3: Register Donor -->
+    <div id="panel-donor" class="panel">
+      <h2>Register Food Donor</h2>
+      <form onsubmit="handleRegisterDonor(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="donorName">Donor Name</label>
+            <input type="text" id="donorName" placeholder="e.g., Ravi Kumar" required />
+          </div>
+          <div class="form-group">
+            <label for="donorContact">Contact Number (10 digits)</label>
+            <input type="text" id="donorContact" placeholder="e.g., 9876543210" required />
+          </div>
+          <div class="form-group">
+            <label for="donorLocation">Location</label>
+            <input type="text" id="donorLocation" placeholder="e.g., Guntur" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Register Donor</button>
+      </form>
+
+      <h2 style="margin-top: 1.5rem;">Registered Donors</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Contact</th><th>Location</th></tr>
+          </thead>
+          <tbody id="donorsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Panel 4: Register NGO -->
+    <div id="panel-ngo" class="panel">
+      <h2>Register NGO</h2>
+      <form onsubmit="handleRegisterNGO(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ngoName">NGO Name</label>
+            <input type="text" id="ngoName" placeholder="e.g., Helping Hands NGO" required />
+          </div>
+          <div class="form-group">
+            <label for="ngoLocation">NGO Location</label>
+            <input type="text" id="ngoLocation" placeholder="e.g., Guntur" required />
+          </div>
+          <div class="form-group">
+            <label for="ngoFoodRequired">Required Food Type</label>
+            <input type="text" id="ngoFoodRequired" placeholder="e.g., Rice" required />
+          </div>
+          <div class="form-group">
+            <label for="ngoQtyRequired">Required Quantity (kg)</label>
+            <input type="number" id="ngoQtyRequired" step="0.1" min="0.1" placeholder="e.g., 10" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Register NGO</button>
+      </form>
+
+      <h2 style="margin-top: 1.5rem;">Registered NGOs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>NGO Name</th><th>Location</th><th>Required Food Type</th><th>Min Qty (kg)</th></tr>
+          </thead>
+          <tbody id="ngosTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Panel 5: Match Donation with NGO -->
+    <div id="panel-match" class="panel">
+      <h2>Match Available Donation with NGO</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="matchDonationSelect">Select Available Donation</label>
+          <select id="matchDonationSelect"></select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="findMatchingNGOs()">Find Matching NGOs</button>
+
+      <div id="matchResults" style="margin-top: 1.25rem;"></div>
+    </div>
+  </div>
+
+  <footer>
+    Food Donation and NGO Distribution Coordination System | OOP in Java Web Prototype
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "food_donation_system_data_v1";
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      nextDonorId: 1,
+      nextNgoId: 1,
+      nextDonationId: 1,
+      donors: [],
+      ngos: [],
+      donations: []
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showAlert(message, type = "success") {
+      const box = document.getElementById("alertBox");
+      box.textContent = message;
+      box.className = `alert show alert-${type}`;
+      setTimeout(() => box.classList.remove("show"), 4000);
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`panel-${tabId}`).classList.add("active");
+      btn.classList.add("active");
+      refreshAll();
+    }
+
+    function handleRegisterDonor(e) {
+      e.preventDefault();
+      const name = document.getElementById("donorName").value.trim();
+      const contact = document.getElementById("donorContact").value.trim();
+      const location = document.getElementById("donorLocation").value.trim();
+
+      if (!/^\d{10}$/.test(contact)) {
+        showAlert("Invalid phone number! Please enter a 10-digit number.", "error");
+        return;
+      }
+
+      state.donors.push({
+        id: state.nextDonorId++,
+        name,
+        contact,
+        location
+      });
+      saveState();
+      e.target.reset();
+      showAlert("Donor registered successfully!");
+      refreshAll();
+    }
+
+    function handleRegisterNGO(e) {
+      e.preventDefault();
+      const name = document.getElementById("ngoName").value.trim();
+      const location = document.getElementById("ngoLocation").value.trim();
+      const foodRequired = document.getElementById("ngoFoodRequired").value.trim();
+      const quantityRequired = parseFloat(document.getElementById("ngoQtyRequired").value);
+
+      state.ngos.push({
+        id: state.nextNgoId++,
+        name,
+        location,
+        foodRequired,
+        quantityRequired
+      });
+      saveState();
+      e.target.reset();
+      showAlert("NGO registered successfully!");
+      refreshAll();
+    }
+
+    function handleAddDonation(e) {
+      e.preventDefault();
+      if (state.donors.length === 0) {
+        showAlert("Please register a donor first!", "error");
+        return;
+      }
+
+      const donorId = parseInt(document.getElementById("donationDonorId").value);
+      const foodName = document.getElementById("foodName").value.trim();
+      const foodType = document.getElementById("foodType").value.trim();
+      const quantity = parseFloat(document.getElementById("foodQty").value);
+      const expiryTime = document.getElementById("expiryTime").value.trim();
+      const pickupLocation = document.getElementById("pickupLocation").value.trim();
+
+      state.donations.push({
+        id: state.nextDonationId++,
+        donorId,
+        ngoId: -1,
+        foodName,
+        foodType,
+        quantity,
+        expiryTime,
+        pickupLocation,
+        status: "Available"
+      });
+      saveState();
+      e.target.reset();
+      showAlert("Food donation added successfully!");
+      refreshAll();
+    }
+
+    function updateStatus(donationId, newStatus) {
+      const donation = state.donations.find(d => d.id === donationId);
+      if (!donation) return;
+      donation.status = newStatus;
+      saveState();
+      showAlert(`Donation #${donationId} marked as ${newStatus}!`);
+      refreshAll();
+    }
+
+    function deleteDonation(donationId) {
+      if (!confirm(`Delete donation #${donationId}?`)) return;
+      state.donations = state.donations.filter(d => d.id !== donationId);
+      saveState();
+      showAlert(`Donation #${donationId} deleted.`);
+      refreshAll();
+    }
+
+    function findMatchingNGOs() {
+      const donationId = parseInt(document.getElementById("matchDonationSelect").value);
+      const container = document.getElementById("matchResults");
+
+      const donation = state.donations.find(d => d.id === donationId && d.status === "Available");
+      if (!donation) {
+        container.innerHTML = `<p class="empty-msg">No available donation selected.</p>`;
+        return;
+      }
+
+      const matches = state.ngos.filter(n =>
+        n.foodRequired.toLowerCase() === donation.foodType.toLowerCase() &&
+        donation.quantity >= n.quantityRequired
+      );
+
+      if (matches.length === 0) {
+        container.innerHTML = `<p class="empty-msg">No matching NGO found for "${donation.foodType}" (${donation.quantity} kg).</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr><th>NGO ID</th><th>NGO Name</th><th>Location</th><th>Required Food</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            ${matches.map(n => `
+              <tr>
+                <td>${n.id}</td>
+                <td>${escapeHtml(n.name)}</td>
+                <td>${escapeHtml(n.location)}</td>
+                <td>${escapeHtml(n.foodRequired)} (>= ${n.quantityRequired} kg)</td>
+                <td><button class="btn btn-success" onclick="acceptDonation(${donation.id}, ${n.id})">Accept Donation</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function acceptDonation(donationId, ngoId) {
+      const donation = state.donations.find(d => d.id === donationId);
+      if (!donation) return;
+      donation.ngoId = ngoId;
+      donation.status = "Accepted";
+      saveState();
+      showAlert("Donation accepted successfully by NGO!");
+      document.getElementById("matchResults").innerHTML = "";
+      refreshAll();
+    }
+
+    function renderStats() {
+      document.getElementById("statDonors").textContent = state.donors.length;
+      document.getElementById("statNgos").textContent = state.ngos.length;
+      document.getElementById("statDonations").textContent = state.donations.length;
+      document.getElementById("statAvailable").textContent = state.donations.filter(d => d.status === "Available").length;
+    }
+
+    function renderDonors() {
+      const tbody = document.getElementById("donorsTableBody");
+      const select = document.getElementById("donationDonorId");
+
+      if (state.donors.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-msg">No donors registered yet.</td></tr>`;
+        select.innerHTML = `<option value="">-- Register a donor first --</option>`;
+        return;
+      }
+
+      tbody.innerHTML = state.donors.map(d => `
+        <tr>
+          <td>${d.id}</td>
+          <td>${escapeHtml(d.name)}</td>
+          <td>${escapeHtml(d.contact)}</td>
+          <td>${escapeHtml(d.location)}</td>
+        </tr>
+      `).join("");
+
+      select.innerHTML = state.donors.map(d =>
+        `<option value="${d.id}">${d.id}. ${escapeHtml(d.name)} (${escapeHtml(d.location)})</option>`
+      ).join("");
+    }
+
+    function renderNGOs() {
+      const tbody = document.getElementById("ngosTableBody");
+      if (state.ngos.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-msg">No NGOs registered yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.ngos.map(n => `
+        <tr>
+          <td>${n.id}</td>
+          <td>${escapeHtml(n.name)}</td>
+          <td>${escapeHtml(n.location)}</td>
+          <td>${escapeHtml(n.foodRequired)}</td>
+          <td>${n.quantityRequired}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderDonations() {
+      const tbody = document.getElementById("donationsTableBody");
+      const cityFilter = document.getElementById("searchCity").value.trim().toLowerCase();
+      const foodFilter = document.getElementById("searchFood").value.trim().toLowerCase();
+      const onlyAvail = document.getElementById("onlyAvailable").checked;
+
+      const filtered = state.donations.filter(d => {
+        if (onlyAvail && d.status !== "Available") return false;
+        if (cityFilter && !d.pickupLocation.toLowerCase().includes(cityFilter)) return false;
+        if (foodFilter && !d.foodType.toLowerCase().includes(foodFilter)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="empty-msg">No matching donations found.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(d => {
+          const donor = state.donors.find(x => x.id === d.donorId);
+          const ngo = state.ngos.find(x => x.id === d.ngoId);
+
+          let actionBtn = "";
+          if (d.status === "Accepted") {
+            actionBtn = `<button class="btn btn-warning" onclick="updateStatus(${d.id}, 'Collected')">Mark Collected</button>`;
+          } else if (d.status === "Collected") {
+            actionBtn = `<button class="btn btn-success" onclick="updateStatus(${d.id}, 'Distributed')">Mark Distributed</button>`;
+          }
+
+          return `
+            <tr>
+              <td>${d.id}</td>
+              <td>${donor ? escapeHtml(donor.name) : "Unknown"}</td>
+              <td>${escapeHtml(d.foodName)}</td>
+              <td>${escapeHtml(d.foodType)}</td>
+              <td>${d.quantity}</td>
+              <td>${escapeHtml(d.expiryTime)}</td>
+              <td>${escapeHtml(d.pickupLocation)}</td>
+              <td>${ngo ? escapeHtml(ngo.name) : "-"}</td>
+              <td><span class="badge badge-${d.status}">${d.status}</span></td>
+              <td class="actions">
+                ${actionBtn}
+                <button class="btn btn-danger" onclick="deleteDonation(${d.id})">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const matchSelect = document.getElementById("matchDonationSelect");
+      const available = state.donations.filter(d => d.status === "Available");
+      if (available.length === 0) {
+        matchSelect.innerHTML = `<option value="">-- No available donations --</option>`;
+      } else {
+        matchSelect.innerHTML = available.map(d =>
+          `<option value="${d.id}">#${d.id} - ${escapeHtml(d.foodName)} (${escapeHtml(d.foodType)}, ${d.quantity} kg)</option>`
+        ).join("");
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function refreshAll() {
+      renderStats();
+      renderDonors();
+      renderNGOs();
+      renderDonations();
+    }
+
+    refreshAll();
+  </script>
+</body>
+</html>
